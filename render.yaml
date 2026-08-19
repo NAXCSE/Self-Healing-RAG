@@ -1,0 +1,48 @@
+# Render blueprint for the Self-Healing RAG backend.
+# In the Render dashboard: New +  ->  Blueprint  ->  point at your repo.
+# Then set the secret env vars (marked sync:false) in the dashboard.
+#
+# NOTE: Render runs the service from the repo root by default. This blueprint
+# sets rootDir to `backend` so pip/uvicorn run inside the backend folder.
+
+services:
+  - type: web
+    name: self-healing-rag-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Render provides $PORT; uvicorn must bind to it (not a hardcoded 8000).
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      # --- Non-secret defaults (safe to commit) ---
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+      - key: EMBEDDING_PROVIDER
+        value: nvidia
+      - key: EMBEDDING_BASE_URL
+        value: https://integrate.api.nvidia.com/v1
+      - key: EMBEDDING_MODEL
+        value: nvidia/nv-embedqa-e5-v5
+      - key: EMBEDDING_DIMENSION
+        value: "1024"
+      - key: QDRANT_COLLECTION
+        value: self_healing_rag
+      - key: STORAGE_BACKEND
+        value: noop
+      - key: MAX_RETRIES
+        value: "2"
+      # --- Secrets: set these in the Render dashboard, not in the repo ---
+      - key: GROQ_API_KEY
+        sync: false
+      - key: EMBEDDING_API_KEY
+        sync: false
+      - key: QDRANT_URL
+        sync: false
+      - key: QDRANT_API_KEY
+        sync: false
+      # Your Vercel frontend URL(s), comma-separated. Set after deploying it.
+      - key: CORS_ORIGINS
+        sync: false
