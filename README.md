@@ -24,10 +24,10 @@ its training data, the model answers from text retrieved from your corpus at
 query time. This reduces hallucination and lets the model cite sources.
 
 **Naive RAG** trusts the first retrieval. If the retriever pulls the wrong
-chunks — or chunks that are related but incomplete the model generates a
+chunks or chunks that are related but incomplete the model generates a
 confident answer on a weak foundation, and nothing checks it.
 
-**Self-healing** means the system evaluates its own output and, when the
+**Self healing** means the system evaluates its own output and, when the
 evidence is inadequate, actively improves retrieval and tries again. It treats
 the first retrieval as a hypothesis, not a guarantee.
 
@@ -232,7 +232,7 @@ self-healing-rag/
 
 ---
 
-## Build journey: what we tried, what broke, and what fixed it
+## Build journey: what I tried, what broke, and what fixed it
 
 This project evolved from a heavyweight local/Docker stack to a lightweight,
 fully API-based, cloud-deployable one. The failures below are documented because
@@ -257,13 +257,13 @@ they are as instructive as the final design.
 
 **Lessons that shaped the final design:**
 
-- Exact version pins that aren't resolver-verified are fragile; ranges or a
+- Exact version pins that aren't resolvercverified are fragile; ranges or a
   lockfile captured from a real install are safer.
-- ML dependency stacks (torch/transformers) are heavy and version-sensitive —
+- ML dependency stacks (torch/transformers) are heavy and version-sensitive
   moving embeddings to an API removed an entire class of problems and made the
   app deployable for free.
 - Several bugs (path separators, missing payload index) only appear against the
-  real target environment (Windows host, Qdrant Cloud), not in Docker/Linux —
+  real target environment (Windows host, Qdrant Cloud), not in Docker/Linux
   test against the actual runtime early.
 - Clean, isolated environments matter: a contaminated global environment caused
   a crash that looked like a code bug but wasn't.

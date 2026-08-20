@@ -50,11 +50,11 @@ export default function App() {
       <header className="mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-line pb-5">
         <div>
           <h1 className="text-xl font-semibold tracking-tight text-ink">
-            Self-Healing RAG
+            Self Healing RAG
           </h1>
           <p className="mt-1 max-w-xl text-sm text-muted">
-            Retrieval-augmented answers that are critiqued for groundedness and
-            re-retrieved until the evidence holds — or honestly refused.
+            Retrieval augmented answers that are critiqued for groundedness and
+            re-retrieved until the evidence holds or honestly refused.
           </p>
         </div>
         {health && (
@@ -76,7 +76,7 @@ export default function App() {
         <div className="mb-6 rounded-md border border-retry/40 bg-retry/5 px-4 py-3 font-mono text-[11px] text-retry">
           {qdrantDown && <div>Vector database is unreachable.</div>}
           {keyMissing && (
-            <div>GROQ_API_KEY is not set — queries will fail until configured.</div>
+            <div>GROQ_API_KEY is not set queries will fail until configured.</div>
           )}
         </div>
       )}
@@ -114,7 +114,7 @@ export default function App() {
 
           {loading && (
             <div className="rounded-md border border-line bg-panel px-4 py-6 text-center font-mono text-xs text-muted">
-              Running self-healing workflow…
+              Running self healing workflow…
             </div>
           )}
 

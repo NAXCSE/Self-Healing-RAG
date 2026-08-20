@@ -27,7 +27,7 @@ symbols.
 
 Formatting:
 - Write in clear, professional prose using short paragraphs.
-- Do NOT use Markdown tables, pipe characters, bold/asterisk markers, or heading \
+- Do NOT use Markdown tables, pipe characters, bold/asterisk markers, — , short dashes, * or heading \
 symbols. Plain sentences only.
 - If you must enumerate items, use simple short lines, not a table."""
 
