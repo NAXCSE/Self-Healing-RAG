@@ -56,7 +56,12 @@ export default function App() {
             Retrieval augmented answers that are critiqued for groundedness and
             re-retrieved until the evidence holds or honestly refused.
           </p>
+          <p className="mt-1 max-w-xl text-sm text-blue-300">
+            The backend might take a moment to start since it goes to sleep when no one is using it. 
+            You can see the model on the right with a green light, it means the backend is running.
+          </p>
         </div>
+
         {health && (
           <div className="flex items-center gap-3 font-mono text-[11px]">
             <span className="flex items-center gap-1.5 text-faint">
